@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role Table</title>
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f3f6fd;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 0;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            max-width: 900px;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        table tr:first-child {
+            background-color: #5563DE;
+            color: white;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border: none;
+        }
+
+        td {
+            border-bottom: 1px solid #e6e6e6;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9ff;
+        }
+
+        tr:hover {
+            background-color: #eef0ff;
+            transition: background 0.3s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: #5563DE;
+            font-weight: 500;
+            margin-right: 10px;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #2e3aa7;
+        }
+
+        td:last-child {
+            text-align: center;
+        }
+
+        td:first-child {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <table border="2">
+        <tr>
+            <td>Sr.No</td>
+            <td>Role_Name</td>
+            <td>Role_Description</td>
+            <td>Created_at</td>
+            <td>Updated_at</td>
+            <td>Action</td>
+        </tr>
+
+        {% for i in range %}
+        <tr>
+            <td>{{i.Role_id}}</td>
+            <td>{{i.Role_name}}</td>
+            <td>{{i.Description}}</td>
+            <td>{{i.Created_at}}</td>
+            <td>{{i.Updated_at}}</td>
+            <td>
+                <a href="{% url 'roleedit' i.Role_id %}">Edit</a>
+                <a href="{% url 'roledelete' i.Role_id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+    

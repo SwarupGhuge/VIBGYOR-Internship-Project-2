@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #74ABE2, #5563DE);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        form {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #5563DE;
+        }
+
+        button {
+            width: 100%;
+            background: #5563DE;
+            color: #fff;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 0;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #3e4fb0;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <form action="{% url 'roleupdate' range.Role_id %}" method="post">
+        {% csrf_token %}
+        <p>
+            <label for="id_Role_name">Role name:</label>
+        </p>
+
+        <p>
+            <input type="text" name="Role_name" maxlength="100" required="" id="id_Role_name" value="{{range.Role_name}}">
+        </p>
+
+        <p>
+            <label for="id_Description">Description:</label>
+        </p>
+
+        <p>
+            <input type="text" name="Description" maxlength="200" required="" id="id_Description" value="{{range.Description}}">
+        </p>
+
+        <button type="submit">Create Role</button>
+    </form>
+</body>
+</html>
